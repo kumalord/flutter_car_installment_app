@@ -63,7 +63,7 @@ class _SplashScreenUiState extends State<SplashScreenUi> {
               ),
               const Spacer(flex: 3),
               const Text(
-                'Created by NinniN SAU',
+                'Created by Koson SAU',
                 style: TextStyle(
                   fontSize: 13,
                   color: Color(0xFF6488EA),
