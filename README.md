@@ -1,17 +1,55 @@
-# flutter_car_installment_app
+# 🚗 แอปพลิเคชันคำนวณงวดรถ (`flutter_car_installment_app`)
 
-A new Flutter project.
+แอปพลิเคชันคำนวณค่างวดผ่อนชำระรถยนต์รายเดือน พัฒนาด้วย **Flutter** และภาษา **Dart** รองรับการคำนวณเงินดาวน์ ยอดจัด ดอกเบี้ยรวม และค่างวดต่อเดือนตามระยะเวลาผ่อนชำระ พร้อมระบบตรวจสอบความถูกต้องของการกรอกข้อมูล
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 👨‍💻 ข้อมูลผู้พัฒนา (Developer)
+* **รหัสนักศึกษา:** 6952710001
+* **ชื่อ-นามสกุล:** โกศล คบขุนทด
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## 📱 ตัวอย่างหน้าจอแอปพลิเคชัน (Screenshots)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| 1. หน้าโหลดเข้าแอป (Splash Screen) | 2. หน้าหลัก (CarInputUi) |
+| :---: | :---: |
+| <img width="250" alt="localhost_63760_(iPhone 16)" src="https://github.com/user-attachments/assets/5c1330ab-33f7-4c7b-b9bd-f87885adaf0e" />| <img width="250"  alt="localhost_63760_(iPhone 16) (1)" src="https://github.com/user-attachments/assets/092becf9-d85f-400f-9253-3cc51e319432" />
+|
+
+| 3. การแจ้งเตือนเมื่อกรอกข้อมูลไม่ครบ | 4. ตัวอย่างผลการคำนวณค่างวดรถ |
+| :---: | :---: |
+| <img width="250" alt="localhost_63760_(iPhone 16) (2)" src="https://github.com/user-attachments/assets/6c5a8752-0f59-45a2-a7c7-446505919b69" />| <img width="250"  alt="localhost_65466_(iPhone 16)" src="https://github.com/user-attachments/assets/eae569b7-3ded-4f63-a6a8-cbae91b34392" />
+ |
+
+---
+
+## ✨ ฟีเจอร์การทำงาน (Features)
+* **Splash Screen:** แสดงหน้าจอเริ่มต้นพร้อมโลโก้แอปพลิเคชันเป็นเวลา 3 วินาที ก่อนเปลี่ยนเข้าสู่หน้า `CarInputUi` อัตโนมัติแบบไม่สามารถกดย้อนกลับได้
+* **Flexible Installment Terms:** เลือกระยะเวลาผ่อนชำระได้ 6 รูปแบบ ได้แก่ `24`, `36`, `48`, `60`, `72` และ `84` เดือน
+* **Input Validation:** ตรวจสอบข้อมูลทีละช่องก่อนคำนวณ (ราคารถ, จำนวนเงินดาวน์, ดอกเบี้ย) หากกรอกไม่ครบจะแสดงแถบแจ้งเตือน (`SnackBar`) สีแดงด้านล่างทันที
+* **Instant Calculation:** แสดงกล่องสรุปผลค่างวดรถต่อเดือนด้านล่างหน้าจอทันทีเมื่อคำนวณสำเร็จ
+* **Reset Function:** ปุ่ม "ยกเลิก" สำหรับล้างข้อมูลที่กรอกทั้งหมด คืนค่าระยะเวลาผ่อนกลับเป็น `24` เดือน และซ่อนกล่องผลลัพธ์กลับสู่สถานะเริ่มต้น
+
+---
+
+## 🧮 สูตรการคำนวณค่างวดรถ
+
+1. **เงินดาวน์ (บาท)** = `ราคารถ × เงินดาวน์ (%) ÷ 100`
+2. **ยอดจัด (บาท)** = `ราคารถ − เงินดาวน์`
+3. **ดอกเบี้ยทั้งหมด (บาท)** = `ยอดจัด × (ดอกเบี้ยร้อยละต่อปี ÷ 100) × (ระยะเวลาผ่อนเดือน ÷ 12)`
+4. **ค่างวดรถ (บาท/เดือน)** = `(ยอดจัด + ดอกเบี้ยทั้งหมด) ÷ ระยะเวลาผ่อนเดือน`
+
+---
+
+## 🛠️ โครงสร้างโปรเจกต์และเครื่องมือที่ใช้
+* **Framework:** Flutter
+* **Language:** Dart
+* **Package:** `google_fonts` (ใช้ฟอนต์ Kanit)
+* **โครงสร้างไฟล์หลัก:**
+  ```text
+  lib/
+  ├── main.dart                     # จุดเริ่มต้นของแอปพลิเคชันและตั้งค่า Theme
+  └── views/
+      ├── splash_screen_ui.dart     # หน้าจอ Splash Screen
+      └── car_input_ui.dart         # หน้าจอหลักและ Logic การคำนวณค่างวดรถ
